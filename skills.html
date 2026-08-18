@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Skills | Riya Aggarwal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --primary: #0099ff;
+      --emerald: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --shadow-md: 0 10px 25px rgba(0,0,0,0.05);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.08);
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-light); color: var(--text-main); font-family: var(--font-sans); overflow-x: hidden; line-height: 1.6; }
+    #webgl-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 48px); max-width: 1100px;
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color); border-radius: 50px; padding: 12px 28px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: var(--shadow-md);
+    }
+    .nav-brand { font-weight: 800; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand .badge-dot { width: 9px; height: 9px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 10px var(--emerald); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a.active, .nav-links a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: #fff; font-weight: 700; font-size: 0.88rem; padding: 10px 22px; border-radius: 30px; text-decoration: none; }
+
+    .page-header { padding-top: 140px; padding-bottom: 40px; text-align: center; }
+    .page-title { font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .page-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .skills-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding-bottom: 100px; }
+    .skill-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 28px; transition: all 0.25s; box-shadow: var(--shadow-md); }
+    .skill-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .skill-category-title { font-size: 1rem; font-weight: 800; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .skills-pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill { background: var(--bg-alt); border: 1px solid var(--border-color); padding: 6px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+    .skill-pill:hover { background: rgba(0, 153, 255, 0.1); border-color: var(--primary); color: var(--primary); }
+
+    footer { border-top: 1px solid var(--border-color); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem; background: #fff; }
+  </style>
+</head>
+<body>
+  <!-- 3D Canvas 4: Cool Interactive 3D Spinning Tag Sphere -->
+  <canvas id="webgl-bg"></canvas>
+
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="riya_photo.jpg" alt="Riya Aggarwal" class="nav-avatar" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid #0099ff;" />
+      Riya Aggarwal
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="research.html">Research &amp; Honors</a></li>
+      <li><a href="skills.html" class="active">Skills</a></li>
+      <li><a href="education.html">Education</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Contact <i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Technical Capabilities</h1>
+      <p class="page-subtitle">Programming languages, machine learning frameworks, system tools, and CS fundamentals.</p>
+    </div>
+
+    <div class="skills-categories">
+      <div class="skill-card">
+        <div class="skill-category-title"><i class="fa-solid fa-code"></i> Languages</div>
+        <div class="skills-pill-group">
+          <span class="skill-pill"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="skill-pill"><i class="fa-solid fa-c"></i> C++</span>
+          <span class="skill-pill"><i class="fa-solid fa-c"></i> C</span>
+          <span class="skill-pill"><i class="fa-solid fa-database"></i> SQL</span>
+          <span class="skill-pill"><i class="fa-brands fa-js"></i> JavaScript</span>
+          <span class="skill-pill"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-category-title"><i class="fa-solid fa-layer-group"></i> Web &amp; ML Frameworks</div>
+        <div class="skills-pill-group">
+          <span class="skill-pill">Scikit-Learn</span>
+          <span class="skill-pill">XGBoost</span>
+          <span class="skill-pill">PyArrow</span>
+          <span class="skill-pill">Streamlit</span>
+          <span class="skill-pill">FastAPI</span>
+          <span class="skill-pill">React.js</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Plotly</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-category-title"><i class="fa-solid fa-cloud"></i> Tools &amp; Hardware</div>
+        <div class="skills-pill-group">
+          <span class="skill-pill">ESP32</span>
+          <span class="skill-pill"><i class="fa-brands fa-docker"></i> Docker</span>
+          <span class="skill-pill"><i class="fa-solid fa-dharmachakra"></i> Kubernetes</span>
+          <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git/GitHub</span>
+          <span class="skill-pill"><i class="fa-brands fa-linux"></i> Linux</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">Postman</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-category-title"><i class="fa-solid fa-microchip"></i> CS Fundamentals</div>
+        <div class="skills-pill-group">
+          <span class="skill-pill">Data Structures &amp; Algo</span>
+          <span class="skill-pill">Object-Oriented Programming</span>
+          <span class="skill-pill">Operating Systems</span>
+          <span class="skill-pill">Computer Networks</span>
+          <span class="skill-pill">DBMS &amp; SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="container"><p>&copy; 2026 Riya Aggarwal. All rights reserved.</p></div></footer>
+
+  <script>
+    // 3D Canvas 4: Cool 3D Rotating Skill Node Sphere
+    const canvas = document.getElementById('webgl-bg');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const sphereGroup = new THREE.Group();
+    const radius = 18;
+    const numNodes = 40;
+    const geo = new THREE.SphereGeometry(0.35, 16, 16);
+
+    for (let i = 0; i < numNodes; i++) {
+      const phi = Math.acos(-1 + (2 * i) / numNodes);
+      const theta = Math.sqrt(numNodes * Math.PI) * phi;
+      const mat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x0099ff : 0x10b981 });
+      const node = new THREE.Mesh(geo, mat);
+      node.position.set(radius * Math.cos(theta) * Math.sin(phi), radius * Math.sin(theta) * Math.sin(phi), radius * Math.cos(phi));
+      sphereGroup.add(node);
+    }
+    scene.add(sphereGroup);
+    camera.position.z = 32;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      sphereGroup.rotation.y += 0.004;
+      sphereGroup.rotation.x += 0.002;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+  <script src="snake_wizard.js"></script>
+</body>
+</html>
